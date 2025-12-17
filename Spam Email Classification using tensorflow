@@ -1,0 +1,15 @@
+import tensorflow as tf
+h1 = tf.constant([0.3, 0.4, -0.1], dtype=tf.float32)
+h2 = tf.constant([0.9, 0.7, -0.45], dtype=tf.float32)
+W_out = tf.constant([0.6, -0.3], dtype=tf.float32)
+b_out = tf.constant(0.2, dtype=tf.float32)
+x = tf.constant([1.0, 0.0, 1.0], dtype=tf.float32)
+z1 = tf.reduce_sum(x * h1)
+z2 = tf.reduce_sum(x * h2)
+a1 = tf.nn.relu(z1)
+a2 = tf.nn.relu(z2)
+z_final = a1 * W_out[0] + a2 * W_out[1] + b_out
+spam_score = tf.nn.sigmoid(z_final)
+prediction = "SPAM" if spam_score.numpy() > 0.5 else "NOT SPAM"
+print("Spam Score:", spam_score.numpy())
+print("Prediction:", prediction)
